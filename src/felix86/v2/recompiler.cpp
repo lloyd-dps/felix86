@@ -2933,10 +2933,14 @@ int Recompiler::getBitSize(x86_size_e size) {
     }
 }
 
-void Recompiler::updateParity(biscuit::GPR result) {
+void Recompiler::updateParity(biscuit::GPR result, bool is_byte) {
     biscuit::GPR pf = scratch();
-    as.ANDI(pf, result, 0xFF);
-    as.CPOPW(pf, pf);
+    if (is_byte) {
+        as.CPOPW(pf, result);
+    } else {
+        as.ANDI(pf, result, 0xFF);
+        as.CPOPW(pf, pf);
+    }
     as.ANDI(pf, pf, 1);
     as.XORI(pf, pf, 1);
     as.SB(pf, offsetof(ThreadState, ctx.pf), Allocations::threadStatePointer());
@@ -3398,7 +3402,7 @@ u64 Recompiler::sextImmediate(u64 imm, ZyanU8 size) {
     }
 }
 
-static int liCost(u64 imm) {
+int Recompiler::liCost(u64 imm) {
     u32 buffer[16];
     biscuit::Assembler counter((u8*)buffer, sizeof(buffer));
     counter.LI(biscuit::t0, imm);

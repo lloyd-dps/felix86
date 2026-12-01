@@ -1028,55 +1028,55 @@
     "f0f617": {
         "instruction_count": 6,
         "expected_asm": [
-            "ADDI            t1, rdi, 0x0(0)",
-            "ANDI            t2, t1, 0xfffffffc(-4)",
-            "SLLI            t1, t1, 0x3(3)",
-            "ADDIW           t3, zero, 0xff(255)",
-            "SLLW            t3, t3, t1",
-            "AMOXOR.W        zero, t2, t3, aq, rl"
+            "ADDI            ra, rdi, 0x0(0)",
+            "ANDI            t1, ra, 0xfffffffc(-4)",
+            "SLLI            ra, ra, 0x3(3)",
+            "ADDIW           t2, zero, 0xff(255)",
+            "SLLW            t2, t2, ra",
+            "AMOXOR.W        zero, t1, t2, aq, rl"
         ],
         "disassembly": "lock not [rdi]"
     },
     "f066f717": {
         "instruction_count": 19,
         "expected_asm": [
-            "ADDI            t1, rdi, 0x0(0)",
-            "ADDIW           t3, zero, 0x3(3)",
-            "ANDI            t2, t1, 0x3(3)",
-            "BNE             t2, t3, 0x28(40)",
-            "ADDI            t2, state, 0x780(1920)",
-            "ADDIW           t3, zero, 0x1(1)",
-            "AMOADD.D        zero, t2, t3, aq, rl",
+            "ADDI            ra, rdi, 0x0(0)",
+            "ADDIW           t2, zero, 0x3(3)",
+            "ANDI            t1, ra, 0x3(3)",
+            "BNE             t1, t2, 0x28(40)",
+            "ADDI            t1, state, 0x780(1920)",
+            "ADDIW           t2, zero, 0x1(1)",
+            "AMOADD.D        zero, t1, t2, aq, rl",
             "FENCE          ",
-            "LHU             t3, t1, 0x0(0)",
-            "XORI            t3, t3, 0xffffffff(-1)",
-            "SH              t3, t1, 0x0(0)",
+            "LHU             t2, ra, 0x0(0)",
+            "XORI            t2, t2, 0xffffffff(-1)",
+            "SH              t2, ra, 0x0(0)",
             "FENCE          ",
             "JAL             zero, 0x1c(28)",
-            "ANDI            t2, t1, 0xfffffffc(-4)",
-            "SLLI            t1, t1, 0x3(3)",
-            "LUI             t3, 0x10(16)",
-            "ADDIW           t3, t3, 0xffffffff(-1)",
-            "SLLW            t3, t3, t1",
-            "AMOXOR.W        zero, t2, t3, aq, rl"
+            "ANDI            t1, ra, 0xfffffffc(-4)",
+            "SLLI            ra, ra, 0x3(3)",
+            "LUI             t2, 0x10(16)",
+            "ADDIW           t2, t2, 0xffffffff(-1)",
+            "SLLW            t2, t2, ra",
+            "AMOXOR.W        zero, t1, t2, aq, rl"
         ],
         "disassembly": "lock not [rdi]"
     },
     "f0f717": {
         "instruction_count": 3,
         "expected_asm": [
-            "ADDI            t1, rdi, 0x0(0)",
-            "ADDIW           t2, zero, 0xffffffff(-1)",
-            "AMOXOR.W        zero, t1, t2, aq, rl"
+            "ADDI            ra, rdi, 0x0(0)",
+            "ADDIW           t1, zero, 0xffffffff(-1)",
+            "AMOXOR.W        zero, ra, t1, aq, rl"
         ],
         "disassembly": "lock not [rdi]"
     },
     "f048f717": {
         "instruction_count": 3,
         "expected_asm": [
-            "ADDI            t1, rdi, 0x0(0)",
-            "ADDIW           t2, zero, 0xffffffff(-1)",
-            "AMOXOR.D        zero, t1, t2, aq, rl"
+            "ADDI            ra, rdi, 0x0(0)",
+            "ADDIW           t1, zero, 0xffffffff(-1)",
+            "AMOXOR.D        zero, ra, t1, aq, rl"
         ],
         "disassembly": "lock not [rdi]"
     },

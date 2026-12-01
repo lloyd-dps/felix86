@@ -355,6 +355,8 @@ struct Recompiler {
 
     void addi(biscuit::GPR dest, biscuit::GPR src, u64 imm);
 
+    static int liCost(u64 imm);
+
     void andi(biscuit::GPR dest, biscuit::GPR src, u64 imm);
 
     void ori(biscuit::GPR dest, biscuit::GPR src, u64 imm);
@@ -364,7 +366,7 @@ struct Recompiler {
 
     biscuit::GPR flag(x86_ref_e ref);
 
-    void updateParity(biscuit::GPR result);
+    void updateParity(biscuit::GPR result, bool is_byte = false);
 
     void updateZero(biscuit::GPR result, x86_size_e size);
 

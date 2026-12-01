@@ -1390,11 +1390,10 @@
         "disassembly": "or dh, bl"
     },
     "08fe": {
-        "instruction_count": 4,
+        "instruction_count": 3,
         "expected_asm": [
-            "SRLI            ra, rbx, 0x8(8)",
-            "ANDI            ra, ra, 0xff(255)",
-            "SLLI            ra, ra, 0x8(8)",
+            "ZEXT.H          ra, rbx",
+            "ANDI            ra, ra, 0xffffff00(-256)",
             "OR              rdx, rdx, ra"
         ],
         "disassembly": "or dh, bh"
@@ -1434,8 +1433,8 @@
         "instruction_count": 3,
         "expected_asm": [
             "LBU             ra, rdi, 0x0(0)",
-            "SLLI            ra, ra, 0x8(8)",
-            "OR              rdx, rdx, ra"
+            "SLLI            t1, ra, 0x8(8)",
+            "OR              rdx, rdx, t1"
         ],
         "disassembly": "or dh, [rdi]"
     },
@@ -1589,8 +1588,8 @@
         "instruction_count": 3,
         "expected_asm": [
             "LBU             ra, rdi, 0x0(0)",
-            "ORI             t1, ra, 0x1(1)",
-            "SB              t1, rdi, 0x0(0)"
+            "ORI             ra, ra, 0x1(1)",
+            "SB              ra, rdi, 0x0(0)"
         ],
         "disassembly": "or byte ptr [rdi], 0x01"
     },
@@ -1598,8 +1597,8 @@
         "instruction_count": 3,
         "expected_asm": [
             "LHU             ra, rdi, 0x0(0)",
-            "ORI             t1, ra, 0x1(1)",
-            "SH              t1, rdi, 0x0(0)"
+            "ORI             ra, ra, 0x1(1)",
+            "SH              ra, rdi, 0x0(0)"
         ],
         "disassembly": "or word ptr [rdi], 0x01"
     },
@@ -1607,8 +1606,8 @@
         "instruction_count": 3,
         "expected_asm": [
             "LWU             ra, rdi, 0x0(0)",
-            "ORI             t1, ra, 0x1(1)",
-            "SW              t1, rdi, 0x0(0)"
+            "ORI             ra, ra, 0x1(1)",
+            "SW              ra, rdi, 0x0(0)"
         ],
         "disassembly": "or dword ptr [rdi], 0x01"
     },
@@ -1616,8 +1615,8 @@
         "instruction_count": 3,
         "expected_asm": [
             "LD              ra, rdi, 0x0(0)",
-            "ORI             t1, ra, 0x1(1)",
-            "SD              t1, rdi, 0x0(0)"
+            "ORI             ra, ra, 0x1(1)",
+            "SD              ra, rdi, 0x0(0)"
         ],
         "disassembly": "or qword ptr [rdi], 0x01"
     },
@@ -1901,11 +1900,10 @@
         "disassembly": "xor dh, bl"
     },
     "30fe": {
-        "instruction_count": 4,
+        "instruction_count": 3,
         "expected_asm": [
-            "SRLI            ra, rbx, 0x8(8)",
-            "ANDI            ra, ra, 0xff(255)",
-            "SLLI            ra, ra, 0x8(8)",
+            "ZEXT.H          ra, rbx",
+            "ANDI            ra, ra, 0xffffff00(-256)",
             "XOR             rdx, rdx, ra"
         ],
         "disassembly": "xor dh, bh"
@@ -1945,8 +1943,8 @@
         "instruction_count": 3,
         "expected_asm": [
             "LBU             ra, rdi, 0x0(0)",
-            "SLLI            ra, ra, 0x8(8)",
-            "XOR             rdx, rdx, ra"
+            "SLLI            t1, ra, 0x8(8)",
+            "XOR             rdx, rdx, t1"
         ],
         "disassembly": "xor dh, [rdi]"
     },
@@ -2100,8 +2098,8 @@
         "instruction_count": 3,
         "expected_asm": [
             "LBU             ra, rdi, 0x0(0)",
-            "XORI            t1, ra, 0x1(1)",
-            "SB              t1, rdi, 0x0(0)"
+            "XORI            ra, ra, 0x1(1)",
+            "SB              ra, rdi, 0x0(0)"
         ],
         "disassembly": "xor byte ptr [rdi], 0x01"
     },
@@ -2109,8 +2107,8 @@
         "instruction_count": 3,
         "expected_asm": [
             "LHU             ra, rdi, 0x0(0)",
-            "XORI            t1, ra, 0x1(1)",
-            "SH              t1, rdi, 0x0(0)"
+            "XORI            ra, ra, 0x1(1)",
+            "SH              ra, rdi, 0x0(0)"
         ],
         "disassembly": "xor word ptr [rdi], 0x01"
     },
@@ -2118,8 +2116,8 @@
         "instruction_count": 3,
         "expected_asm": [
             "LWU             ra, rdi, 0x0(0)",
-            "XORI            t1, ra, 0x1(1)",
-            "SW              t1, rdi, 0x0(0)"
+            "XORI            ra, ra, 0x1(1)",
+            "SW              ra, rdi, 0x0(0)"
         ],
         "disassembly": "xor dword ptr [rdi], 0x01"
     },
@@ -2127,8 +2125,8 @@
         "instruction_count": 3,
         "expected_asm": [
             "LD              ra, rdi, 0x0(0)",
-            "XORI            t1, ra, 0x1(1)",
-            "SD              t1, rdi, 0x0(0)"
+            "XORI            ra, ra, 0x1(1)",
+            "SD              ra, rdi, 0x0(0)"
         ],
         "disassembly": "xor qword ptr [rdi], 0x01"
     },
