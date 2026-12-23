@@ -1382,7 +1382,7 @@ static bool handle_scan_ahead_fault(ThreadState* current_state, siginfo_t* info,
     // are other ways of checking (e.g. via /proc/self/maps or our mapper) they are slower than just assuming
     // we won't segfault and long jumping out in the extraordinarily rare chance it happens
     IMPORTANT("Scan ahead faulted at RIP=%lx with target=%lx", current_state->ctx.rip, fault_addr);
-    siglongjmp(current_state->scan_ahead_buffer, SIGSEGV);
+    siglongjmp(current_state->scan_ahead_buffer, info->si_code);
     UNREACHABLE();
 }
 

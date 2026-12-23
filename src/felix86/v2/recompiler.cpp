@@ -600,7 +600,21 @@ u64 Recompiler::compile(ThreadState* state, u64 rip) {
         // Probe the address before we change the protections to read-only
         // If it's going to fault it will at least fault early
         // This path will be removed when we make guest memory tracking be always on
-        (void)*(volatile u8*)rip;
+        const int si_code = sigsetjmp(state->scan_ahead_buffer, 0);
+        if (si_code == 0) {
+            state->scan_ahead_address = rip;
+            state->in_scan_ahead = true;
+            (void)*(volatile u8*)rip;
+            state->in_scan_ahead = false;
+            state->scan_ahead_address = 0;
+        } else {
+            state->in_scan_ahead = false;
+            state->scan_ahead_address = 0;
+            const u64 sigsegv = 1 << (SIGSEGV - 1);
+            ASSERT(syscall(SYS_rt_sigprocmask, SIG_UNBLOCK, &sigsegv, nullptr, sizeof(u64)) == 0);
+            const CodeCachePointers& pointers = code_cache->getPointers();
+            return si_code == SEGV_ACCERR ? pointers.not_read : pointers.not_mapped;
+        }
     }
 
     if (state->unaligned_atomics_counter) {
